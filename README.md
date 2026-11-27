@@ -2,7 +2,7 @@
 
 <h1>AutoVD-Typescript-Cypress</h1>
 
-<p><strong>End-to-end web test framework for Cypress + TypeScript</strong><br>
+<p><strong>UI (E2E) test automation framework for TypeScript</strong><br>
 Cypress · TypeScript · Page Objects · Custom Commands · Mochawesome</p>
 
 <p>
@@ -10,6 +10,7 @@ Cypress · TypeScript · Page Objects · Custom Commands · Mochawesome</p>
   <a href="https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress"><img src="https://img.shields.io/badge/Cypress-16.2-69D3A7?style=for-the-badge&logo=cypress&logoColor=white" alt="Cypress 16.2"></a>
   <a href="https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress"><img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.9"></a>
   <a href="https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge" alt="MIT License"></a>
+  <a href="https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress/actions/workflows/ci.yml"><img src="https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 </div>
@@ -42,15 +43,15 @@ A Cypress + TypeScript E2E suite with page objects, typed fixtures, tag filterin
 
 Seven implementations of the same layered idea. Pick the stack your team already uses; the concepts and reports stay familiar.
 
-| Framework                       | Stack                         | Covers    | Repository                                                                                  |
-| :------------------------------ | :---------------------------- | :-------- | :------------------------------------------------------------------------------------------ |
-| **Java + Selenium**             | Java 17 · Selenium 4 · TestNG | UI + REST | [AutoVD-Java-Selenium](https://github.com/KMD-Vignesh/AutoVD-Java-Selenium)                 |
-| **Java + Playwright**           | Java 17 · Playwright · TestNG | UI + REST | [AutoVD-Java-Playwright](https://github.com/KMD-Vignesh/AutoVD-Java-Playwright)             |
-| **C# + Playwright**             | C# · Playwright · NUnit       | UI        | [AutoVD-CS-Playwright](https://github.com/KMD-Vignesh/AutoVD-CS-Playwright)                 |
-| **Python + Selenium**           | Python · Selenium · pytest    | UI + REST | [AutoVD-Python-Selenium](https://github.com/KMD-Vignesh/AutoVD-Python-Selenium)             |
-| **Python + Playwright**         | Python · Playwright · pytest  | UI        | [AutoVD-Python-Playwright](https://github.com/KMD-Vignesh/AutoVD-Python-Playwright)         |
-| **TypeScript + Playwright**     | TypeScript · Playwright       | UI + REST | [AutoVD-Typescript-Playwright](https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright) |
-| **TypeScript + Cypress** — this repo | TypeScript · Cypress     | UI (E2E)  | [AutoVD-Typescript-Cypress](https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress)       |
+| Framework                   | Stack                         | Covers    | Repository                                                                                  |
+| :-------------------------- | :---------------------------- | :-------- | :------------------------------------------------------------------------------------------ |
+| **Java + Selenium**         | Java 17 · Selenium 4 · TestNG | UI + REST | [AutoVD-Java-Selenium](https://github.com/KMD-Vignesh/AutoVD-Java-Selenium)                 |
+| **Java + Playwright**       | Java 17 · Playwright · TestNG | UI + REST | [AutoVD-Java-Playwright](https://github.com/KMD-Vignesh/AutoVD-Java-Playwright)             |
+| **C# + Playwright**         | C# · Playwright · NUnit       | UI        | [AutoVD-CS-Playwright](https://github.com/KMD-Vignesh/AutoVD-CS-Playwright)                 |
+| **Python + Selenium**       | Python · Selenium · pytest    | UI        | [AutoVD-Python-Selenium](https://github.com/KMD-Vignesh/AutoVD-Python-Selenium)             |
+| **Python + Playwright**     | Python · Playwright · pytest  | UI        | [AutoVD-Python-Playwright](https://github.com/KMD-Vignesh/AutoVD-Python-Playwright)         |
+| **TypeScript + Playwright** | TypeScript · Playwright       | UI + REST | [AutoVD-Typescript-Playwright](https://github.com/KMD-Vignesh/AutoVD-Typescript-Playwright) |
+| **TypeScript + Cypress** — this repo | TypeScript · Cypress          | UI (E2E)  | [AutoVD-Typescript-Cypress](https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress)       |
 
 ## Quick Start
 
@@ -192,6 +193,14 @@ AutoVD-Typescript-Cypress/
 | Failure screenshots | `cypress/screenshots/` |
 
 CI uploads all four as the `cypress-artifacts` artifact.
+
+## Continuous Integration
+
+[![CI](https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress/actions/workflows/ci.yml/badge.svg)](https://github.com/KMD-Vignesh/AutoVD-Typescript-Cypress/actions/workflows/ci.yml)
+
+Every push and pull request runs `npm run verify && npx cypress run` on Ubuntu; the nightly run at 02:00 UTC repeats it as a regression check. Each run uploads the Mochawesome HTML report, videos, and failure screenshots as an artifact kept for 14 days, plus a pass/fail summary on the run page.
+
+Check status from the badge above, the **Actions** tab, or `gh run list -R KMD-Vignesh/AutoVD-Typescript-Cypress`.
 
 ## Documentation
 
