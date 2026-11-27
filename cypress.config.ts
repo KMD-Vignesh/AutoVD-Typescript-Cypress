@@ -3,10 +3,6 @@ import { plugin as cypressGrepPlugin } from '@cypress/grep/plugin';
 import initPlugin from 'cypress-mochawesome-reporter/plugin';
 
 export default defineConfig({
-  expose: {
-    grepFilterSpecs: true,
-    grepOmitFiltered: true,
-  },
   e2e: {
     baseUrl: process.env.CYPRESS_BASE_URL || 'https://www.saucedemo.com',
     defaultCommandTimeout: 10000,
